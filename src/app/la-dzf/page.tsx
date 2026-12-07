@@ -46,6 +46,34 @@ const ADVANTAGES = [
   "Déduction des valeurs investies dans une Zone Franche, mais interdiction de vendre le titre pendant cinq (5) ans à compter de la date de l’investissement."
 ];
 
+const SECTORS = [
+  {
+    title: "Industrie textile et confection",
+    image: "/images/secteur-textile-production.png",
+    alt: "Ligne de production textile",
+  },
+  {
+    title: "Confection et assemblage",
+    image: "/images/secteur-textile-atelier.png",
+    alt: "Atelier de confection",
+  },
+  {
+    title: "Finition et contrôle qualité",
+    image: "/images/secteur-textile-finition.png",
+    alt: "Contrôle qualité d'une pièce textile",
+  },
+  {
+    title: "Services de santé",
+    image: "/images/secteur-sante-ophtalmologie.png",
+    alt: "Service de santé",
+  },
+  {
+    title: "Services industriels",
+    image: "/images/secteur-services-laverie.png",
+    alt: "Service industriel",
+  },
+];
+
 const RELATED = [
   { label: "Personnel et structure", href: "/personnel" },
   { label: "Sessions du CNZF et actualités", href: "/activites" },
@@ -195,6 +223,27 @@ export default function LaDzfPage() {
                 <h3 className="font-bold text-ht-blue-900">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted">{item.description}</p>
               </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Sector illustrations */}
+        <div className="mt-16 border-t border-line pt-12">
+          <SectionHeading
+            eyebrow="Industrie, commerce et services"
+            title="Secteurs d'activité"
+            description="Illustrations génériques des catégories d'activités ouvertes au régime de zone franche — à titre d'exemple, et non la représentation d'un site précis."
+          />
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SECTORS.map((sector) => (
+              <figure key={sector.image} className="border border-line bg-white">
+                <div className="relative h-44 w-full">
+                  <Image src={sector.image} alt={sector.alt} fill className="object-cover" />
+                </div>
+                <figcaption className="border-t border-line p-4 text-sm font-bold text-ht-blue-900">
+                  {sector.title}
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>

@@ -2,17 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
-import Breadcrumbs from "@/components/Breadcrumbs";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import DocumentCard from "@/components/DocumentCard";
-import { ACCREDITATION_DOCUMENTS, INVESTMENT_DOCUMENTS, LEGAL_FRAMEWORK_DOCUMENTS } from "@/lib/documents";
+import {
+  ACCREDITATION_DOCUMENTS,
+  INVESTMENT_DOCUMENTS,
+  LEGAL_FRAMEWORK_DOCUMENTS,
+} from "@/lib/documents";
 
 export const metadata: Metadata = {
-  title: "La DZF — Direction des Zones Franches",
+  title: "La DZF",
   description:
-    "Brève présentation, cadre légal, importance et objectifs de la Direction des Zones Franches en Haïti.",
+    "Présentation, cadre légal, missions et procédure d’accréditation de la Direction des Zones Franches en Haïti.",
 };
+
+const CONTENTS = [
+  { id: "presentation", label: "Présentation" },
+  { id: "importance", label: "Importance des zones franches" },
+  { id: "objectif", label: "Objectif de la zone franche commerciale" },
+  { id: "cadre-legal", label: "Cadre légal" },
+  { id: "missions", label: "Nos missions" },
+  { id: "secteurs", label: "Secteurs d’activité" },
+  { id: "documents-accreditation", label: "Documents et formulaires" },
+  { id: "ressources-investisseurs", label: "Ressources pour investisseurs" },
+];
 
 const MISSIONS = [
   {
@@ -23,7 +37,7 @@ const MISSIONS = [
   {
     title: "Encadrement réglementaire",
     description:
-      "Instruire les demandes d'accréditation et veiller au respect du cadre légal applicable aux zones franches.",
+      "Instruire les demandes d’accréditation et veiller au respect du cadre légal applicable aux zones franches.",
   },
   {
     title: "Suivi et accompagnement",
@@ -42,232 +56,274 @@ const ADVANTAGES = [
   "Un régime fiscal attrayant",
   "Assouplissement de la législation du travail",
   "Subvention d’incitation à la création d’emplois",
-  "Exonération totale d’impôt sur les revenus générés par les investissements dans les Zones Franches industrielles pendant dix (10) ans",
-  "Déduction des valeurs investies dans une Zone Franche, mais interdiction de vendre le titre pendant cinq (5) ans à compter de la date de l’investissement."
+  "Exonération totale d’impôt sur les revenus générés par les investissements dans les zones franches industrielles pendant dix (10) ans",
+  "Déduction des valeurs investies dans une zone franche, avec interdiction de vendre le titre pendant cinq (5) ans à compter de la date de l’investissement",
 ];
 
 const SECTORS = [
   {
     title: "Industrie textile et confection",
-    image: "/images/secteur-textile-production.png",
-    alt: "Ligne de production textile",
+    image: "/images/secteur-textile-production.jpg",
+    alt: "Usine textile en pleine production",
   },
   {
     title: "Confection et assemblage",
-    image: "/images/secteur-textile-atelier.png",
-    alt: "Atelier de confection",
+    image: "/images/secteur-textile-atelier.jpg",
+    alt: "Atelier de confection avec des piles de vêtements bleu marine",
   },
   {
     title: "Finition et contrôle qualité",
-    image: "/images/secteur-textile-finition.png",
-    alt: "Contrôle qualité d'une pièce textile",
+    image: "/images/secteur-textile-finition.jpg",
+    alt: "Couturier ajustant un pantalon sur un mannequin",
   },
   {
     title: "Services de santé",
-    image: "/images/secteur-sante-ophtalmologie.png",
-    alt: "Service de santé",
+    image: "/images/secteur-sante-ophtalmologie.jpg",
+    alt: "Examen ophtalmologique dans une salle médicale",
   },
   {
     title: "Services industriels",
-    image: "/images/secteur-services-laverie.png",
-    alt: "Service industriel",
+    image: "/images/secteur-services-laverie.jpg",
+    alt: "Laverie industrielle équipée d’une machine grand format",
   },
 ];
 
 const RELATED = [
   { label: "Personnel et structure", href: "/personnel" },
-  { label: "Sessions du CNZF et actualités", href: "/activites" },
-  { label: "Procédure d'accréditation", href: "#documents-accreditation" },
+  { label: "Sessions du CNZF et publications", href: "/activites" },
+  { label: "Contacter la DZF", href: "/contact" },
 ];
+
+const PROSE = "mt-6 max-w-measure space-y-5";
 
 export default function LaDzfPage() {
   return (
     <div>
-      <Breadcrumbs trail={[{ label: "Accueil", href: "/" }, { label: "La DZF" }]} />
       <PageHero
         eyebrow="Qui sommes-nous"
         title="La Direction des Zones Franches"
-        description="Direction technique déconcentrée du Ministère du Commerce et de l'Industrie, dédiée à la promotion et à l'encadrement des zones franches en Haïti."
+        description="Direction technique déconcentrée du Ministère du Commerce et de l’Industrie, dédiée à la promotion et à l’encadrement des zones franches en Haïti."
       />
 
       <Container className="py-12 sm:py-16">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-8 space-y-12">
-            
-            {/* Presentation Section */}
-            <section>
-              <SectionHeading title="Présentation de la Direction des Zones Franches" />
-              <div className="mt-6 flex flex-col md:flex-row gap-6 items-start">
-                <div className="relative w-full md:w-48 h-56 shrink-0 border border-line bg-white shadow-sm">
-                  <Image
-                    src="/images/s-ordinaire.JPG"
-                    alt="Session ordinaire du CNZF"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="space-y-4 text-base leading-7 text-justify text-muted">
-                  <p>
-                    La gestion de l’établissement et du fonctionnement des Zones Franches en Haïti est confiée à
-                    une direction techniquement déconcentrée, créée à cet effet au sein du Ministère du Commerce
-                    et de l’Industrie (MCI) par la loi du 09 juillet 2002 portant sur les zones franches,
-                    laquelle est dénommée <strong>Direction des Zones Franches (DZF)</strong>.
-                  </p>
-                  <p>
-                    Cette direction assure le secrétariat technique du Conseil National des Zones Franches (CNZF).
-                    Elle assure également l’exécution des décisions prises par le CNZF. Actuellement, la DZF,
-                    avec le support inconditionnel du MCI, a mis en place un dispositif fortement incitatif pour
-                    attirer les investisseurs étrangers. Uniquement destiné aux entreprises entièrement tournées
-                    vers des activités exportatrices, le régime haïtien de zone franche offre des avantages importants aux entreprises agréées.
-                  </p>
-                  <p>
-                    Il est ouvert à trois (3) catégories d’activités : l’industrie, le commerce et les services
-                    (généraux et spécifiques). Le régime de zone franche privilégie la zone franche industrielle
-                    et agricole afin de stopper le déclin de l&apos;activité agricole et dynamiser l’économie. Pour y
-                    parvenir, la DZF allie une grande souplesse afin de créer un environnement propice à l’investissement.
-                  </p>
-                  <p>
-                    Il ne fait aucun doute que les zones franches ont été créées en tant qu&apos;outils de planification pour aider
-                    au développement économique. En Haïti, elles présentent de nombreux avantages et stimulent
-                    l&apos;investissement dans certaines régions du pays. Actuellement, de nouvelles zones franches sont sur
-                    le point de voir le jour et beaucoup d&apos;autres encore émergeront dans les années à venir. L’objectif
-                    ultime de cette démarche est de rendre ces investissements profitables pour stimuler davantage l&apos;économie haïtienne.
-                  </p>
-                </div>
+          <div className="space-y-12 lg:col-span-8">
+            {/* GOV.UK contents list: lets readers jump through a long page. */}
+            <nav aria-labelledby="sommaire-titre">
+              <h2 id="sommaire-titre" className="text-lg font-bold text-ink">
+                Sur cette page
+              </h2>
+              <ol className="mt-3 space-y-2 text-base">
+                {CONTENTS.map((item) => (
+                  <li key={item.id} className="flex gap-3">
+                    <span aria-hidden="true" className="text-muted">
+                      —
+                    </span>
+                    <a href={`#${item.id}`}>{item.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+
+            <section className="border-t border-line pt-10">
+              <SectionHeading id="presentation" title="Présentation de la Direction des Zones Franches" />
+              <figure className="mt-6 max-w-measure">
+                <Image
+                  src="/images/s-ordinaire.JPG"
+                  alt="Membres du Conseil réunis autour de la table de séance"
+                  width={640}
+                  height={480}
+                  className="h-auto w-full border border-line"
+                />
+                <figcaption className="mt-2 text-base text-muted">
+                  Session ordinaire du Conseil National des Zones Franches (CNZF).
+                </figcaption>
+              </figure>
+              <div className={PROSE}>
+                <p>
+                  La gestion de l’établissement et du fonctionnement des zones franches en Haïti
+                  est confiée à une direction techniquement déconcentrée, créée à cet effet au sein
+                  du Ministère du Commerce et de l’Industrie (MCI) par la loi du 9&nbsp;juillet
+                  2002 portant sur les zones franches, laquelle est dénommée{" "}
+                  <strong>Direction des Zones Franches (DZF)</strong>.
+                </p>
+                <p>
+                  Cette direction assure le secrétariat technique du Conseil National des Zones
+                  Franches (CNZF). Elle assure également l’exécution des décisions prises par le
+                  CNZF. Actuellement, la DZF, avec le support inconditionnel du MCI, a mis en place
+                  un dispositif fortement incitatif pour attirer les investisseurs étrangers.
+                  Uniquement destiné aux entreprises entièrement tournées vers des activités
+                  exportatrices, le régime haïtien de zone franche offre des avantages importants
+                  aux entreprises agréées.
+                </p>
+                <p>
+                  Il est ouvert à trois (3) catégories d’activités&nbsp;: l’industrie, le commerce
+                  et les services (généraux et spécifiques). Le régime de zone franche privilégie
+                  la zone franche industrielle et agricole afin de stopper le déclin de l’activité
+                  agricole et dynamiser l’économie. Pour y parvenir, la DZF allie une grande
+                  souplesse afin de créer un environnement propice à l’investissement.
+                </p>
+                <p>
+                  Il ne fait aucun doute que les zones franches ont été créées en tant qu’outils de
+                  planification pour aider au développement économique. En Haïti, elles présentent
+                  de nombreux avantages et stimulent l’investissement dans certaines régions du
+                  pays. Actuellement, de nouvelles zones franches sont sur le point de voir le jour
+                  et beaucoup d’autres encore émergeront dans les années à venir. L’objectif ultime
+                  de cette démarche est de rendre ces investissements profitables pour stimuler
+                  davantage l’économie haïtienne.
+                </p>
               </div>
             </section>
 
-            {/* Importance Section */}
             <section className="border-t border-line pt-10">
-              <SectionHeading title="Importance du développement des Zones Franches" />
-              <div className="mt-6 space-y-4 text-base leading-7 text-justify text-muted">
+              <SectionHeading id="importance" title="Importance du développement des zones franches" />
+              <div className={PROSE}>
                 <p>
-                  Les zones franches (ZF) se sont multipliées ces quarante dernières (40) années dans le monde comme un instrument de développement et de croissance. Déjà largement utilisées en Asie et en Amérique latine dans les années 70, elles se sont répandues en une vingtaine d’années en Afrique et dans les économies en transition. Plus récemment, plusieurs grands marchés émergents comme la Chine, l’Inde et la Russie ont adopté de nouvelles législations sur les ZF pour répondre à l’évolution des politiques industrielles et commerciales. La création de telles zones concerne non seulement l’industrie manufacturière traditionnelle, mais aussi, de plus en plus, le secteur des services. Plus de 100 pays appliquent actuellement, sous une forme ou sous une autre, des mesures en faveur de zones spéciales pour la fourniture de biens et de services aux marchés étrangers.
+                  Les zones franches (ZF) se sont multipliées ces quarante (40) dernières années
+                  dans le monde comme un instrument de développement et de croissance. Déjà
+                  largement utilisées en Asie et en Amérique latine dans les années&nbsp;70, elles
+                  se sont répandues en une vingtaine d’années en Afrique et dans les économies en
+                  transition. Plus récemment, plusieurs grands marchés émergents comme la Chine,
+                  l’Inde et la Russie ont adopté de nouvelles législations sur les ZF pour répondre
+                  à l’évolution des politiques industrielles et commerciales. La création de telles
+                  zones concerne non seulement l’industrie manufacturière traditionnelle, mais
+                  aussi, de plus en plus, le secteur des services. Plus de 100&nbsp;pays appliquent
+                  actuellement, sous une forme ou sous une autre, des mesures en faveur de zones
+                  spéciales pour la fourniture de biens et de services aux marchés étrangers.
                 </p>
                 <p>
-                  Il ne fait aucun doute que les ZF peuvent contribuer utilement au développement d’un pays et ouvrir la voie des réformes si elles sont intégrées dans une stratégie nationale globale et complétées par d’autres politiques. Elles peuvent être particulièrement utiles dans les pays qui mettent en œuvre une libéralisation progressive des échanges, en atténuant les effets défavorables de droits de douane élevés sur les exportations, en facilitant la création d’un secteur d’exportation et en améliorant la balance commerciale du pays.
+                  Il ne fait aucun doute que les ZF peuvent contribuer utilement au développement
+                  d’un pays et ouvrir la voie des réformes si elles sont intégrées dans une
+                  stratégie nationale globale et complétées par d’autres politiques. Elles peuvent
+                  être particulièrement utiles dans les pays qui mettent en œuvre une libéralisation
+                  progressive des échanges, en atténuant les effets défavorables de droits de
+                  douane élevés sur les exportations, en facilitant la création d’un secteur
+                  d’exportation et en améliorant la balance commerciale du pays.
                 </p>
                 <p>
-                  Imbue du rôle clé que les zones franches peuvent jouer en termes de débouchés, Haïti a merveilleusement bien répondu à la demande du capitalisme mondial en mettant en œuvre les dispositions nécessaires pour devenir une destination importante pour les investissements dans la région. Aujourd’hui, la stratégie de développement des Zones franches, en tant qu’outil de planification de développement économique, est devenue pour Haïti le meilleur moyen de parvenir à une création massive d’emplois. D’où l’importance du développement des Zones Franches commerciales dans le pays.
+                  Imbue du rôle clé que les zones franches peuvent jouer en termes de débouchés,
+                  Haïti a merveilleusement bien répondu à la demande du capitalisme mondial en
+                  mettant en œuvre les dispositions nécessaires pour devenir une destination
+                  importante pour les investissements dans la région. Aujourd’hui, la stratégie de
+                  développement des zones franches, en tant qu’outil de planification de
+                  développement économique, est devenue pour Haïti le meilleur moyen de parvenir à
+                  une création massive d’emplois. D’où l’importance du développement des zones
+                  franches commerciales dans le pays.
                 </p>
               </div>
             </section>
 
-            {/* Objectives Section */}
             <section className="border-t border-line pt-10">
-              <SectionHeading title="Objectif de La Zone Franche Commerciale en Haïti" />
-              <div className="mt-6 space-y-4 text-base leading-7 text-justify text-muted">
+              <SectionHeading id="objectif" title="Objectif de la zone franche commerciale en Haïti" />
+              <div className={PROSE}>
                 <p>
-                  Créer une zone franche commerciale en Haïti est un moyen d’offrir, d’une part, une opportunité aux commerçants haïtiens de se ravitailler chez eux avec la monnaie locale et en toute sécurité, d’autre part, offrir aux investisseurs venus d’horizons divers une opportunité unique d´investissement dans un environnement protégé et de libre échange avec les avantages suivants :
+                  Créer une zone franche commerciale en Haïti est un moyen d’offrir, d’une part,
+                  une opportunité aux commerçants haïtiens de se ravitailler chez eux avec la
+                  monnaie locale et en toute sécurité, d’autre part, offrir aux investisseurs venus
+                  d’horizons divers une opportunité unique d’investissement dans un environnement
+                  protégé et de libre-échange, avec les avantages suivants&nbsp;:
                 </p>
-                <ul className="mt-4 list-disc pl-5 space-y-2 text-sm text-muted font-normal">
-                  {ADVANTAGES.map((advantage, index) => (
-                    <li key={index} className="leading-relaxed">
-                      {advantage}
-                    </li>
+                <ul className="list-disc space-y-2 pl-6 marker:text-ht-blue-700">
+                  {ADVANTAGES.map((advantage) => (
+                    <li key={advantage}>{advantage}</li>
                   ))}
                 </ul>
               </div>
             </section>
-
           </div>
 
-          {/* Sidebar */}
-          <aside className="lg:col-span-4 space-y-6">
-            <div className="border border-line">
-              <h2 className="border-b border-line bg-panel px-5 py-3 text-xs font-bold tracking-[0.14em] text-ht-blue-900 uppercase">
+          {/* Related content, GOV.UK style: a top rule, a heading and plain links. */}
+          <aside aria-label="Documents et liens associés" className="space-y-10 lg:col-span-4">
+            <section
+              id="cadre-legal"
+              aria-labelledby="cadre-legal-titre"
+              className="scroll-mt-4 border-t-4 border-ht-blue-700 pt-4"
+            >
+              <h2 id="cadre-legal-titre" className="text-xl font-bold text-ht-blue-900">
                 Cadre légal
               </h2>
-              <ul className="divide-y divide-line text-sm">
+              <ul className="mt-4 space-y-4 text-base">
                 {LEGAL_FRAMEWORK_DOCUMENTS.map((doc) => (
                   <li key={doc.href}>
-                    <a
-                      href={doc.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block px-5 py-3 font-medium text-ht-blue-900 no-underline hover:underline"
-                    >
+                    <a href={doc.href} hrefLang={doc.lang} lang={doc.lang} className="font-bold">
                       {doc.title}
-                      <span className="mt-0.5 block text-xs font-normal text-muted">
-                        PDF · {doc.sizeLabel}
-                      </span>
                     </a>
+                    <span className="mt-0.5 block text-sm text-muted">PDF, {doc.sizeLabel}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
 
-            <div className="border border-line">
-              <h2 className="border-b border-line bg-panel px-5 py-3 text-xs font-bold tracking-[0.14em] text-ht-blue-900 uppercase">
+            <section aria-labelledby="associe-titre" className="border-t-4 border-ht-blue-700 pt-4">
+              <h2 id="associe-titre" className="text-xl font-bold text-ht-blue-900">
                 Contenu associé
               </h2>
-              <ul className="divide-y divide-line text-sm">
+              <ul className="mt-4 space-y-3 text-base">
                 {RELATED.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="block px-5 py-3 no-underline hover:underline text-ht-blue-900 font-medium">
+                    <Link href={item.href} className="font-bold">
                       {item.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
           </aside>
         </div>
 
-        {/* Missions Cards */}
-        <div className="mt-16 border-t border-line pt-12">
-          <SectionHeading eyebrow="Ce que nous faisons" title="Nos missions" />
+        <section className="mt-16 border-t border-line pt-12">
+          <SectionHeading id="missions" eyebrow="Ce que nous faisons" title="Nos missions" />
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {MISSIONS.map((item) => (
               <div key={item.title} className="border-t-4 border-ht-blue-700 bg-panel p-5">
-                <h3 className="font-bold text-ht-blue-900">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{item.description}</p>
+                <h3 className="text-lg font-bold text-ht-blue-900">{item.title}</h3>
+                <p className="mt-2 text-base text-muted">{item.description}</p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Sector illustrations */}
-        <div className="mt-16 border-t border-line pt-12">
+        <section className="mt-16 border-t border-line pt-12">
           <SectionHeading
+            id="secteurs"
             eyebrow="Industrie, commerce et services"
-            title="Secteurs d'activité"
-            description="Illustrations génériques des catégories d'activités ouvertes au régime de zone franche — à titre d'exemple, et non la représentation d'un site précis."
+            title="Secteurs d’activité"
+            description="Illustrations génériques des catégories d’activités ouvertes au régime de zone franche, à titre d’exemple et non la représentation d’un site précis."
           />
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SECTORS.map((sector) => (
               <figure key={sector.image} className="border border-line bg-white">
-                <div className="relative h-44 w-full">
+                <div className="relative aspect-[3/2] w-full">
                   <Image src={sector.image} alt={sector.alt} fill className="object-cover" />
                 </div>
-                <figcaption className="border-t border-line p-4 text-sm font-bold text-ht-blue-900">
+                <figcaption className="border-t border-line p-4 text-base font-bold text-ht-blue-900">
                   {sector.title}
                 </figcaption>
               </figure>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Accreditation documents and forms */}
-        <div id="documents-accreditation" className="mt-16 scroll-mt-24 border-t border-line pt-12">
+        <section className="mt-16 border-t border-line pt-12">
           <SectionHeading
-            eyebrow="Procédure d'accréditation"
+            id="documents-accreditation"
+            eyebrow="Procédure d’accréditation"
             title="Documents et formulaires"
-            description="Formulaires, guides et pièces requises pour toute demande d'obtention du statut de zone franche."
+            description="Formulaires, guides et pièces requises pour toute demande d’obtention du statut de zone franche."
           />
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {ACCREDITATION_DOCUMENTS.map((doc) => (
               <DocumentCard key={doc.href} document={doc} />
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Investment Resources — CFI-Invest Haïti partnership */}
-        <div className="mt-16 border-t border-line pt-12">
+        <section className="mt-16 border-t border-line pt-12">
           <SectionHeading
+            id="ressources-investisseurs"
             eyebrow="Partenariat CFI-Invest Haïti"
             title="Ressources pour investisseurs"
-            description="En partenariat avec le Centre de Facilitation des Investissements (CFI-Invest Haïti), organisme autonome de l'État haïtien, la DZF met à la disposition de ses usagers des documents stratégiques sur l'investissement en Haïti."
+            description="En partenariat avec le Centre de Facilitation des Investissements (CFI-Invest Haïti), organisme autonome de l’État haïtien, la DZF met à la disposition de ses usagers des documents stratégiques sur l’investissement en Haïti."
           />
 
           {INVESTMENT_DOCUMENTS.length > 0 ? (
@@ -277,21 +333,18 @@ export default function LaDzfPage() {
               ))}
             </div>
           ) : (
-            <div className="mt-8 border border-line border-t-4 border-t-ht-red-500 bg-panel p-6 text-sm text-muted">
+            // GOV.UK inset text: a neutral note, not an alert.
+            <p className="mt-8 max-w-measure border-l-4 border-line py-1 pl-5">
               Les premiers documents seront publiés prochainement dans le cadre de la campagne
               numérique du CFI-Invest Haïti.
-            </div>
+            </p>
           )}
 
-          <p className="mt-6 text-sm text-muted">
-            Pour en savoir plus sur les opportunités d&apos;investissement en Haïti, consultez{" "}
-            <a href="https://www.investhaiti.ht" target="_blank" rel="noopener noreferrer">
-              le site du CFI-Invest Haïti
-            </a>
-            .
+          <p className="mt-6 max-w-measure">
+            Pour en savoir plus sur les opportunités d’investissement en Haïti, consultez{" "}
+            <a href="https://www.investhaiti.ht">le site du CFI-Invest Haïti</a>.
           </p>
-        </div>
-
+        </section>
       </Container>
     </div>
   );

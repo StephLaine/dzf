@@ -2,13 +2,14 @@ import type { DocumentEntry } from "@/lib/documents";
 
 export default function DocumentCard({ document }: { document: DocumentEntry }) {
   return (
+    // Opens in the same tab (GOV.UK: avoid new tabs); file type and size are
+    // part of the link text so people know what they are about to open.
     <a
       href={document.href}
-      target="_blank"
-      rel="noopener noreferrer"
+      hrefLang={document.lang}
       className="group flex gap-4 border border-line bg-white p-5 no-underline transition-colors hover:border-ht-blue-700 hover:bg-ht-blue-50"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-ht-red-500 text-white">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-ht-red-50 text-ht-red-600">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -25,13 +26,16 @@ export default function DocumentCard({ document }: { document: DocumentEntry }) 
         </svg>
       </span>
       <span className="flex-1">
-        <span className="block font-bold text-ht-blue-800 group-hover:text-ht-blue-700">
+        <span
+          lang={document.lang}
+          className="block text-lg leading-snug font-bold text-ht-blue-700 underline decoration-1 underline-offset-[0.15em] group-hover:text-ht-blue-900 group-hover:decoration-[3px]"
+        >
           {document.title}
         </span>
-        <span className="mt-1 block text-sm leading-6 text-muted">{document.description}</span>
-        <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold tracking-wide text-ht-red-600 uppercase">
-          Télécharger le PDF · {document.sizeLabel}
+        <span lang={document.lang} className="mt-1 block text-base text-muted">
+          {document.description}
         </span>
+        <span className="mt-2 block text-sm text-muted">PDF, {document.sizeLabel}</span>
       </span>
     </a>
   );

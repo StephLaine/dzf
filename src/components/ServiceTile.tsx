@@ -39,7 +39,8 @@ export default function ServiceTile({
       href={href}
       className="group flex gap-4 border border-line bg-white p-5 no-underline transition-colors hover:border-ht-blue-700 hover:bg-ht-blue-50"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-ht-blue-700 text-white">
+      {/* Tinted rather than solid, so the icon doesn't outweigh the text. */}
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-ht-blue-50 text-ht-blue-700 transition-colors group-hover:bg-white">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -52,10 +53,10 @@ export default function ServiceTile({
         </svg>
       </span>
       <span>
-        <span className="block font-bold text-ht-blue-800 group-hover:text-ht-blue-700">
+        <span className="block text-lg leading-snug font-bold text-ht-blue-700 underline decoration-1 underline-offset-[0.15em] group-hover:text-ht-blue-900 group-hover:decoration-[3px]">
           {title}
         </span>
-        <span className="mt-1 block text-sm leading-6 text-muted">{description}</span>
+        <span className="mt-1 block text-base text-muted">{description}</span>
       </span>
     </Link>
   );

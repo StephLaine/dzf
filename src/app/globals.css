@@ -9,7 +9,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 
   /* Official palette drawn from the Haitian national flag:
      blue #00209F and red #D21034, with institutional tints. */
@@ -25,6 +24,7 @@
   --color-ht-red-700: #96061f;
   --color-ht-red-600: #b00d2a;
   --color-ht-red-500: #d21034;
+  --color-ht-red-50: #fcedf0;
 
   --color-ink: #1a1a1a;
   --color-muted: #555c68;
@@ -33,6 +33,11 @@
 
   --color-focus: #ffcc00;
   --color-success: #00703c;
+  --color-error: #b00d2a;
+
+  /* Reading measure: keeps running text around 65–75 characters per line
+     (GOV.UK layout guidance: no more than 75). Use with `max-w-measure`. */
+  --container-measure: 38rem;
 }
 
 html {
@@ -43,8 +48,8 @@ html {
   body {
     background: var(--background);
     color: var(--foreground);
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 1.125rem;
+    line-height: 1.6;
   }
 
   h1,
@@ -52,18 +57,32 @@ html {
   h3,
   h4 {
     letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* Links are blue and underlined by default (GOV.UK); hover darkens the
+     colour and thickens the underline. Block links such as cards, buttons
+     and navigation opt out with `no-underline`. */
   a {
     color: var(--color-ht-blue-700);
+    text-decoration-line: underline;
+    text-decoration-thickness: max(1px, 0.0625rem);
     text-underline-offset: 0.15em;
   }
 
   a:hover {
-    color: var(--color-ht-blue-600);
+    color: var(--color-ht-blue-900);
+    text-decoration-thickness: max(3px, 0.1875rem, 0.12em);
   }
 
-  /* Accessible focus indicator, required on public-sector sites. */
+  /* Accessible focus indicator, required on public-sector sites: a yellow
+     ring framed in dark blue stays visible on light and dark backgrounds. */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
@@ -73,6 +92,12 @@ html {
     outline: 3px solid var(--color-focus);
     outline-offset: 1px;
     box-shadow: 0 0 0 5px var(--color-ht-blue-900);
-    text-decoration: none;
+  }
+
+  /* The skip link moves focus to <main>; the whole page doesn't need a ring. */
+  main:focus,
+  main:focus-visible {
+    outline: none;
+    box-shadow: none;
   }
 }

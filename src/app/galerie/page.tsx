@@ -1,54 +1,73 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
-import Breadcrumbs from "@/components/Breadcrumbs";
 import Container from "@/components/Container";
 
 export const metadata: Metadata = {
-  title: "Galerie — Direction des Zones Franches",
-  description: "Galerie photo des activités et sessions de la Direction des Zones Franches.",
+  title: "Galerie",
+  description: "Galerie photo des zones franches et des sessions de la Direction des Zones Franches.",
 };
 
+// `alt` describes the picture; `caption` says what it is. `position` keeps
+// faces in frame when a portrait is shown in a landscape tile.
 const PHOTOS = [
-  { src: "/images/codevi.jpg", caption: "Zone franche de CODEVI, Ouanaminthe" },
-  { src: "/images/s-ordinaire.JPG", caption: "Session ordinaire du CNZF" },
-  { src: "/images/DZF-APN.jpg", caption: "Session extraordinaire du CNZF" },
-  { src: "/images/photo-ministre.jpg", caption: "Le Ministre du MCI" },
-  { src: "/images/DG_DZF-3.jpg", caption: "Le Directeur Général de la DZF" },
+  {
+    src: "/images/codevi.jpg",
+    caption: "Zone franche de CODEVI, Ouanaminthe",
+    alt: "Vue aérienne des bâtiments industriels de la zone franche CODEVI",
+  },
+  {
+    src: "/images/s-ordinaire.JPG",
+    caption: "Session ordinaire du CNZF",
+    alt: "Membres du Conseil réunis autour de la table de séance",
+  },
+  {
+    src: "/images/DZF-APN.jpg",
+    caption: "Session extraordinaire du CNZF",
+    alt: "Photo de groupe des participants debout autour de la table du Conseil",
+  },
+  {
+    src: "/images/photo-ministre.jpg",
+    caption: "Le Ministre du Commerce et de l’Industrie",
+    alt: "Portrait officiel du Ministre, debout à côté du drapeau haïtien",
+    position: "object-[50%_20%]",
+  },
+  {
+    src: "/images/DG_DZF-3.jpg",
+    caption: "Le Directeur Général de la DZF",
+    alt: "Le Directeur Général s’exprimant devant des micros de presse",
+    position: "object-[50%_20%]",
+  },
 ];
 
 export default function GaleriePage() {
   return (
     <div>
-      <Breadcrumbs trail={[{ label: "Accueil", href: "/" }, { label: "Galerie" }]} />
       <PageHero
         eyebrow="Médias"
         title="Galerie"
-        description="Quelques images prises sur des sites de certaines zones franches en Haïti et des sessions institutionnelles."
+        description="Quelques images prises sur des sites de zones franches en Haïti et lors des sessions institutionnelles."
       />
 
       <Container className="py-12 sm:py-16">
-        <p className="mb-8 text-base text-muted">
-          Quelques images prises sur des sites de certaines zones franches en Haïti. (Archives @DZF)
-        </p>
-
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PHOTOS.map((photo) => (
-            <figure key={photo.src} className="border border-line bg-white shadow-sm overflow-hidden group">
-              <div className="relative h-56 w-full overflow-hidden bg-panel">
+            <figure key={photo.src} className="border border-line bg-white">
+              <div className="relative aspect-[3/2] w-full bg-panel">
                 <Image
                   src={photo.src}
-                  alt={photo.caption}
+                  alt={photo.alt}
                   fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className={`object-cover ${photo.position ?? ""}`}
                 />
               </div>
-              <figcaption className="border-t-4 border-ht-blue-700 p-4 text-sm font-bold text-ht-blue-800 bg-white">
+              <figcaption className="border-t border-line p-4 text-base font-bold text-ht-blue-900">
                 {photo.caption}
               </figcaption>
             </figure>
           ))}
         </div>
+        <p className="mt-8 text-base text-muted">Photos&nbsp;: archives de la DZF.</p>
       </Container>
     </div>
   );

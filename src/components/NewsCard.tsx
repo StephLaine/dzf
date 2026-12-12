@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Tag from "./Tag";
 
+// `href` is optional: a card without a destination is not presented as a link.
 export default function NewsCard({
   title,
   href,
@@ -8,29 +9,21 @@ export default function NewsCard({
   date,
 }: {
   title: string;
-  href: string;
+  href?: string;
   tag?: string;
   date?: string;
 }) {
   return (
-    <Link
-      href={href}
-      className="group flex h-full flex-col justify-between border-t-4 border-ht-blue-700 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.08)] no-underline transition-shadow hover:shadow-[0_4px_14px_rgba(0,0,0,0.14)]"
-    >
-      <div>
+    <article className="flex h-full flex-col border border-line border-t-4 border-t-ht-blue-700 bg-white p-5">
+      {(date || tag) && (
         <div className="flex flex-wrap items-center gap-3">
-          {date && (
-            <time className="text-xs font-bold tracking-wide text-ht-red-600 uppercase">
-              {date}
-            </time>
-          )}
+          {date && <p className="text-sm text-muted">{date}</p>}
           {tag && <Tag>{tag}</Tag>}
         </div>
-        <p className="mt-3 leading-snug font-bold text-ht-blue-800 group-hover:underline">
-          {title}
-        </p>
-      </div>
-      <span className="mt-4 text-sm font-bold text-ht-blue-700">Consulter →</span>
-    </Link>
+      )}
+      <h3 className="mt-3 text-lg leading-snug font-bold text-ht-blue-900">
+        {href ? <Link href={href}>{title}</Link> : title}
+      </h3>
+    </article>
   );
 }

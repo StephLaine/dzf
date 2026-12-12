@@ -10,16 +10,13 @@ export default function PageHero({
   description?: string;
 }) {
   return (
-    <div className="border-b-4 border-ht-red-500 bg-ht-blue-800">
+    <div className="bg-ht-blue-800">
       <Container className="py-10 sm:py-14">
-        {eyebrow && (
-          <p className="text-xs font-bold tracking-[0.14em] text-ht-blue-200 uppercase">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl">{title}</h1>
+        {/* Caption above the title, GOV.UK style: sentence case, quieter colour. */}
+        {eyebrow && <p className="text-base text-ht-blue-200 sm:text-lg">{eyebrow}</p>}
+        <h1 className="mt-1 text-3xl leading-tight font-bold text-white sm:text-4xl">{title}</h1>
         {description && (
-          <p className="mt-4 max-w-3xl text-base text-ht-blue-100 sm:text-lg">{description}</p>
+          <p className="mt-4 max-w-measure text-lg text-ht-blue-100 sm:text-xl">{description}</p>
         )}
       </Container>
     </div>
